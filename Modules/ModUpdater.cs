@@ -164,7 +164,7 @@ public class ModUpdater
                 new(3.68f, -2.68f, 1f),
                 new(255, 165, 0, byte.MaxValue),
                 new(255, 200, 0, byte.MaxValue),
-                (UnityEngine.Events.UnityAction)(() => StartUpdate(downloadUrl)),
+                (System.Action)(() => StartUpdate(downloadUrl)),
                 GetString("update"));
             updateButton.transform.localScale = Vector3.one;
         }
@@ -463,7 +463,7 @@ public class ModUpdater
                 button.GetChild(0).GetComponent<TextTranslatorTMP>().ResetText();
                 button.GetComponent<PassiveButton>().OnClick = new();
                 if (onClick != null) button.GetComponent<PassiveButton>().OnClick.AddListener(onClick);
-                else button.GetComponent<PassiveButton>().OnClick.AddListener((UnityEngine.Events.UnityAction)(() => InfoPopup.Close()));
+                else button.GetComponent<PassiveButton>().OnClick.AddListener((System.Action)(() => InfoPopup.Close()));
             }
         }
     }
@@ -497,8 +497,8 @@ public class ModUpdater
                 firstButtonGetChild.GetComponent<TMP_Text>().text = firstButtonText;
                 firstButton.GetComponent<PassiveButton>().OnClick = new();
                 if (onClickOnFirstButton != null)
-                    firstButton.GetComponent<PassiveButton>().OnClick.AddListener((UnityEngine.Events.UnityAction)(() => { onClickOnFirstButton(); InfoPopupV2.Close(); }));
-                else firstButton.GetComponent<PassiveButton>().OnClick.AddListener((UnityEngine.Events.UnityAction)(() => InfoPopupV2.Close()));
+                    firstButton.GetComponent<PassiveButton>().OnClick.AddListener((System.Action)(() => { onClickOnFirstButton(); InfoPopupV2.Close(); }));
+                else firstButton.GetComponent<PassiveButton>().OnClick.AddListener((System.Action)(() => InfoPopupV2.Close()));
             }
             if (secondButton != null)
             {
@@ -518,8 +518,8 @@ public class ModUpdater
                 }
                 secondButton.GetComponent<PassiveButton>().OnClick = new();
                 if (onClickOnSecondButton != null)
-                    secondButton.GetComponent<PassiveButton>().OnClick.AddListener((UnityEngine.Events.UnityAction)(() => { onClickOnSecondButton(); InfoPopupV2.Close(); }));
-                else secondButton.GetComponent<PassiveButton>().OnClick.AddListener((UnityEngine.Events.UnityAction)(() => InfoPopupV2.Close()));
+                    secondButton.GetComponent<PassiveButton>().OnClick.AddListener((System.Action)(() => { onClickOnSecondButton(); InfoPopupV2.Close(); }));
+                else secondButton.GetComponent<PassiveButton>().OnClick.AddListener((System.Action)(() => InfoPopupV2.Close()));
             }
         }
     }

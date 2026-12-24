@@ -72,7 +72,7 @@ public class GameSettingMenuPatch
             var buttonComponent = button.GetComponent<PassiveButton>();
             buttonComponent.OnClick = new();
             buttonComponent.OnClick.AddListener(
-                (UnityEngine.Events.UnityAction)(() => __instance.ChangeTab((int)tab + 3, false)));
+                (System.Action)(() => __instance.ChangeTab((int)tab + 3, false)));
 
             ModSettingsButtons.Add(tab, button);
         }
@@ -198,7 +198,7 @@ public class GameSettingMenuPatch
         var Minus = GMinus.GetComponent<PassiveButton>();
         Minus.OnClick.RemoveAllListeners();
         Minus.OnClick.AddListener(
-                (UnityEngine.Events.UnityAction)(() =>
+                (System.Action)(() =>
                 {
                     if (PresetBehaviour == null) __instance.ChangeTab(3, false);
                     PresetBehaviour.Decrease();
@@ -231,7 +231,7 @@ public class GameSettingMenuPatch
         var plus = PlusFab.GetComponent<PassiveButton>();
         plus.OnClick.RemoveAllListeners();
         plus.OnClick.AddListener(
-                (UnityEngine.Events.UnityAction)(() =>
+                (System.Action)(() =>
                 {
                     if (PresetBehaviour == null) __instance.ChangeTab(3, false);
                     PresetBehaviour.Increase();
@@ -281,7 +281,7 @@ public class GameSettingMenuPatch
 
         passiveButton.OnClick = new();
         passiveButton.OnClick.AddListener(
-                (UnityEngine.Events.UnityAction)(() =>
+                (System.Action)(() =>
                 {
                     SearchForOptions(TextField);
                 }));

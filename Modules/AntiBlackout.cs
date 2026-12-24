@@ -218,7 +218,7 @@ public static class AntiBlackout
     {
         if (AmongUsClient.Instance.AmClient)
         {
-            __instance.VotingComplete(states, exiled, tie);
+            __instance.VotingComplete(states, exiled, tie, false, 0);
         }
 
         foreach (var pc in Main.EnumeratePlayerControls())
@@ -239,6 +239,8 @@ public static class AntiBlackout
                     }
                     sender.Write(exiled != null ? exiled.PlayerId : byte.MaxValue);
                     sender.Write(tie);
+                    sender.Write(false); // wasOverruled
+                    sender.Write((ushort)0); // overruleNonce
                     sender.EndRpc();
                 }
             }
@@ -255,6 +257,8 @@ public static class AntiBlackout
                     }
                     sender.Write(byte.MaxValue);
                     sender.Write(true);
+                    sender.Write(false); // wasOverruled
+                    sender.Write((ushort)0); // overruleNonce
                     sender.EndRpc();
                 }
             }

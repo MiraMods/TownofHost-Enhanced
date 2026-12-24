@@ -89,7 +89,7 @@ public class GameStartManagerPatch
             //cancelButton.transform.localPosition = new(2f, 0.13f, 0f);
             GameStartTextlocalPosition = __instance.GameStartText.transform.localPosition;
             cancelButton.OnClick = new();
-            cancelButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() =>
+            cancelButton.OnClick.AddListener((System.Action)(() =>
             {
                 __instance.ResetStartState();
             }));

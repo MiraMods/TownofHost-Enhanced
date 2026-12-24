@@ -2002,7 +2002,7 @@ class PlayerControlCheckNamePatch
 [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.SetColor))]
 class RpcSetColorPatch
 {
-    public static void Postfix(PlayerControl __instance, byte bodyColor)
+    public static void Postfix(PlayerControl __instance, int bodyColor)
     {
         if (Main.IntroDestroyed || __instance == null) return;
 

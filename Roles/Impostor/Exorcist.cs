@@ -206,7 +206,7 @@ internal class Exorcist : RoleBase
         Text_TMP.SetActive(false);
         PassiveButton button = exorcistButton.GetComponent<PassiveButton>();
         button.OnClick.RemoveAllListeners();
-        button.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => ExorcistOnClick(exorcistButton)));
+        button.OnClick.AddListener((System.Action)(() => ExorcistOnClick(exorcistButton)));
         GameObject ControllerHighlight = exorcistButton.transform.Find("ControllerHighlight").gameObject;
         ControllerHighlight.transform.localScale = new Vector3(0.5f, 2f, 0.5f);
     }

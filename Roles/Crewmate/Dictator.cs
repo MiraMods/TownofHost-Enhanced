@@ -27,7 +27,7 @@ internal class Dictator : RoleBase
     }
 
     public static bool CheckVotingForTarget(PlayerControl pc, PlayerVoteArea pva)
-        => pc.Is(CustomRoles.Dictator) && pva.DidVote && pc.PlayerId != pva.VotedFor && pva.VotedFor < 253 && !pc.Data.IsDead && pc.IsAlive();
+        => pc.Is(CustomRoles.Dictator) && pva.DidVote && pc.PlayerId != pva.VotedForId.Value && pva.VotedForId.Value < 253 && !pc.Data.IsDead && pc.IsAlive();
 
     public static void ExpelCommand(PlayerControl pc, string commandKey, string msg, string[] args)
     {
@@ -88,18 +88,18 @@ internal class Dictator : RoleBase
             if (isBlackOut)
                 MeetingHud.Instance.AntiBlackRpcVotingComplete(states, exiled, false);
             else
-                MeetingHud.Instance.RpcVotingComplete(statesList.ToArray(), exiled, false);
+                MeetingHud.Instance.RpcVotingComplete(statesList.ToArray(), exiled, false, false, 0);
             if (exiled != null)
             {
                 AntiBlackout.ShowExiledInfo = isBlackOut;
                 CheckForEndVotingPatch.ConfirmEjections(exiled, isBlackOut);
-                MeetingHud.Instance.RpcVotingComplete(statesList.ToArray(), null, true);
+                MeetingHud.Instance.RpcVotingComplete(statesList.ToArray(), null, true, false, 0);
                 MeetingHud.Instance.RpcClose();
             }
         }
         else
         {
-            MeetingHud.Instance.RpcVotingComplete(states, exiled, false);
+            MeetingHud.Instance.RpcVotingComplete(states, exiled, false, false, 0);
 
             if (exiled != null)
             {
@@ -176,7 +176,7 @@ internal class Dictator : RoleBase
         {
             if (pva.transform.Find("DictatorButton") != null) UnityEngine.Object.Destroy(pva.transform.Find("DictatorButton").gameObject);
 
-            var pc = pva.TargetPlayerId.GetPlayer();
+            var pc = pva.PlayerId.Value.GetPlayer();
             var local = PlayerControl.LocalPlayer;
             if (pc == null || !pc.IsAlive()) continue;
 
@@ -189,9 +189,9 @@ internal class Dictator : RoleBase
             renderer.sprite = CustomButton.Get("JudgeIcon");
 
             button.OnClick.RemoveAllListeners();
-            button.OnClick.AddListener((UnityEngine.Events.UnityAction)(() =>
+            button.OnClick.AddListener((System.Action)(() =>
             {
-                DictatorOnClick(pva.TargetPlayerId, __instance);
+                DictatorOnClick(pva.PlayerId.Value, __instance);
             }));
         }
     }

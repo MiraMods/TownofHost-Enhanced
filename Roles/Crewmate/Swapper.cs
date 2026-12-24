@@ -244,17 +244,17 @@ internal class Swapper : RoleBase
 
         foreach (var pva in __instance.playerStates.ToArray())
         {
-            if (pva.VotedFor != target1.PlayerId || pva.AmDead) continue;
-            templist.Add(pva.TargetPlayerId);
-            pva.VotedFor = target2.PlayerId;
+            if (pva.VotedForId.Value != target1.PlayerId || pva.AmDead) continue;
+            templist.Add(pva.PlayerId.Value);
+            pva.VotedForId = target2.PlayerId;
             ReturnChangedPva(pva);
         }
 
         foreach (var pva in __instance.playerStates.ToArray())
         {
-            if (pva.VotedFor != target2.PlayerId || pva.AmDead) continue;
-            if (templist.Contains(pva.TargetPlayerId)) continue;
-            pva.VotedFor = target1.PlayerId;
+            if (pva.VotedForId.Value != target2.PlayerId || pva.AmDead) continue;
+            if (templist.Contains(pva.PlayerId.Value)) continue;
+            pva.VotedForId = target1.PlayerId;
             ReturnChangedPva(pva);
         }
 
@@ -359,7 +359,7 @@ internal class Swapper : RoleBase
         {
             if (pva.transform.Find("SwapButton") != null) UnityEngine.Object.Destroy(pva.transform.Find("SwapButton").gameObject);
 
-            var pc = pva.TargetPlayerId.GetPlayer();
+            var pc = pva.PlayerId.Value.GetPlayer();
             var local = PlayerControl.LocalPlayer;
             if (pc == null || !pc.IsAlive()) continue;
 
@@ -372,9 +372,9 @@ internal class Swapper : RoleBase
             renderer.sprite = CustomButton.Get("SwapNo");
 
             button.OnClick.RemoveAllListeners();
-            button.OnClick.AddListener((UnityEngine.Events.UnityAction)(() =>
+            button.OnClick.AddListener((System.Action)(() =>
             {
-                SwapperOnClick(pva.TargetPlayerId, __instance);
+                SwapperOnClick(pva.PlayerId.Value, __instance);
             }));
         }
     }

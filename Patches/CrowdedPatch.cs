@@ -34,7 +34,7 @@ internal static class Crowded
 
                 var firstButtonButton = firstButtonRenderer.GetComponent<PassiveButton>();
                 firstButtonButton.OnClick.RemoveAllListeners();
-                firstButtonButton.OnClick.AddListener((Action)(() =>
+                firstButtonButton.OnClick.AddListener((System.Action)(() =>
                 {
                     for (var i = 1; i < 11; i++)
                     {
@@ -55,7 +55,7 @@ internal static class Crowded
 
                 var lastButtonButton = lastButtonRenderer.GetComponent<PassiveButton>();
                 lastButtonButton.OnClick.RemoveAllListeners();
-                lastButtonButton.OnClick.AddListener((Action)(() =>
+                lastButtonButton.OnClick.AddListener((System.Action)(() =>
                 {
                     for (var i = 1; i < 11; i++)
                     {
@@ -77,7 +77,7 @@ internal static class Crowded
                     var text = playerButton.GetComponentInChildren<TextMeshPro>();
 
                     playerButton.OnClick.RemoveAllListeners();
-                    playerButton.OnClick.AddListener((Action)(() =>
+                    playerButton.OnClick.AddListener((System.Action)(() =>
                     {
                         var maxPlayers = byte.Parse(text.text);
                         var maxImp = Mathf.Min(__instance.GetTargetOptions().NumImpostors, maxPlayers / 2);
@@ -109,7 +109,7 @@ internal static class Crowded
 
                 var firstPassiveButton = firstButton.PassiveButton;
                 firstPassiveButton.OnClick.RemoveAllListeners();
-                firstPassiveButton.OnClick.AddListener((Action)(() =>
+                firstPassiveButton.OnClick.AddListener((System.Action)(() =>
                 {
                     var newVal = Mathf.Clamp(
                         byte.Parse(secondButtonText.text) - 1,
@@ -126,7 +126,7 @@ internal static class Crowded
 
                 var thirdPassiveButton = thirdButton.PassiveButton;
                 thirdPassiveButton.OnClick.RemoveAllListeners();
-                thirdPassiveButton.OnClick.AddListener((Action)(() =>
+                thirdPassiveButton.OnClick.AddListener((System.Action)(() =>
                 {
                     var newVal = Mathf.Clamp(
                         byte.Parse(secondButtonText.text) + 1,
@@ -217,10 +217,10 @@ internal static class Crowded
         }
     }
 
-    [HarmonyPatch(typeof(NormalGameOptionsV10), nameof(NormalGameOptionsV10.AreInvalid))]
+    [HarmonyPatch(typeof(NormalGameOptionsV11), nameof(NormalGameOptionsV11.AreInvalid))]
     public static class NormalGameOptions_AreInvalid
     {
-        public static bool Prefix(NormalGameOptionsV10 __instance, ref bool __result)
+        public static bool Prefix(NormalGameOptionsV11 __instance, ref bool __result)
         {
             __result = __instance.NumImpostors < 0 || __instance.KillDistance < 0 || __instance.KillCooldown < 0 || __instance.PlayerSpeedMod <= 0;
 
@@ -469,7 +469,7 @@ public class MeetingHudPagingBehaviour : AbstractPagingBehaviour
     {
         base.Update();
 
-        if (meetingHud.state is MeetingHud.VoteStates.Animating or MeetingHud.VoteStates.Proceeding || meetingHud.TimerText.text.Contains($" ({PageIndex + 1}/{MaxPageIndex + 1})"))
+        if (meetingHud.state is MeetingHud.MeetingStates.Animating or MeetingHud.MeetingStates.Proceeding || meetingHud.TimerText.text.Contains($" ({PageIndex + 1}/{MaxPageIndex + 1})"))
             return; // TimerText does not update there                                                 ^ Sometimes the timer text is spammed with the page counter for some weird reason so this is just a band-aid fix for it
 
         meetingHud.TimerText.text += $" ({PageIndex + 1}/{MaxPageIndex + 1})";

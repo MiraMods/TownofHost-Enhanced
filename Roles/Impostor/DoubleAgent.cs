@@ -330,7 +330,7 @@ internal class DoubleAgent : RoleBase
     {
         foreach (var pva in __instance.playerStates)
         {
-            var pc = GetPlayerById(pva.TargetPlayerId);
+            var pc = GetPlayerById(pva.PlayerId.Value);
             if (pc == null || !pc.IsAlive()) continue;
             if (pc.GetCustomRole().GetCustomRoleTeam() == Custom_Team.Impostor || PlayerControl.LocalPlayer == pc) continue;
             GameObject template = pva.Buttons.transform.Find("CancelButton").gameObject;
@@ -342,9 +342,9 @@ internal class DoubleAgent : RoleBase
             renderer.sprite = CustomButton.Get("PocketBomb");
             PassiveButton button = targetBox.GetComponent<PassiveButton>();
             button.OnClick.RemoveAllListeners();
-            button.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => DestroyButtons(targetBox)));
-            button.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => PlantBombOnClick(pva.TargetPlayerId /*, __instance*/)));
-            button.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => CustomSoundsManager.Play("Line")));
+            button.OnClick.AddListener((System.Action)(() => DestroyButtons(targetBox)));
+            button.OnClick.AddListener((System.Action)(() => PlantBombOnClick(pva.PlayerId.Value /*, __instance*/)));
+            button.OnClick.AddListener((System.Action)(() => CustomSoundsManager.Play("Line")));
         }
     }
 

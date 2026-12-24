@@ -355,11 +355,15 @@ static class ExtendedPlayerControl
             }
             if (AmongUsClient.Instance.ClientId == clientId)
             {
-                meeting.ClearVote();
+                meeting.ClearVote(PlayerControl.LocalPlayer.PlayerId, true);
                 return;
             }
             var writer = CustomRpcSender.Create("Clear Vote", SendOption.Reliable);
-            writer.AutoStartRpc(meeting.NetId, (byte)RpcCalls.ClearVote, clientId).EndRpc();
+            var voter = Utils.GetClientById(clientId)?.Character;
+            if (voter == null) return;
+            writer.AutoStartRpc(meeting.NetId, (byte)RpcCalls.ClearVote, clientId)
+                .Write(voter.PlayerId)
+            .EndRpc();
             writer.SendMessage();
         }, 0.5f, "Clear Vote");
     }
@@ -1047,7 +1051,7 @@ static class ExtendedPlayerControl
     }
 
     public static float GetKillDistances(bool ovverideValue = false, int newValue = 2)
-        => NormalGameOptionsV10.KillDistances[Mathf.Clamp(ovverideValue ? newValue : Main.NormalOptions.KillDistance, 0, 2)];
+        => NormalGameOptionsV11.KillDistances[Mathf.Clamp(ovverideValue ? newValue : Main.NormalOptions.KillDistance, 0, 2)];
 
     public static void MarkDirtySettings(this PlayerControl player)
     {

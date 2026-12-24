@@ -35,7 +35,7 @@ class CreateOptionsPickerPatch
                     icon.flipX = true;
                 }
                 dlekS_ehT_MapButton.Button.OnClick.RemoveAllListeners();
-                dlekS_ehT_MapButton.Button.OnClick.AddListener((UnityEngine.Events.UnityAction)(() =>
+                dlekS_ehT_MapButton.Button.OnClick.AddListener((System.Action)(() =>
                 {
                     __instance.SelectMap(__instance.AllMapIcons[0]);
 
