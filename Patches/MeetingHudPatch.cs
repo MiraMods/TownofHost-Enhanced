@@ -367,10 +367,24 @@ class CheckForEndVotingPatch
             else if (!braked)
                 exiledPlayer = allPlayers.FirstOrDefault(info => !tie && info.PlayerId == exileId);
 
+            // Vanilla Judge: a queued overrule replaces the vote result
+            bool wasOverruled = __instance.TryGetWinningOverrule(out var winningOverrule, out _, out var overruledPlayer);
+            ushort overruleNonce = 0;
+            if (wasOverruled)
+            {
+                exiledPlayer = overruledPlayer;
+                exileId = overruledPlayer.PlayerId;
+                overruleNonce = winningOverrule.OverruleNonce;
+                tie = false;
+                voteLog.Info($"Vote overruled by Judge, exiled: {exileId} ({GetVoteName(exileId)})");
+            }
+
             if (Keeper.IsTargetExiled(exileId))
             {
                 exileId = 0xff;
                 exiledPlayer = GetPlayerInfoById(exileId);
+                wasOverruled = false;
+                overruleNonce = 0;
             }
             else if (exiledPlayer?.Object.Is(CustomRoles.Rebirth) == true && Rebirth.SwapSkins(exiledPlayer.Object, out var NewExiled))
             {
@@ -396,9 +410,9 @@ class CheckForEndVotingPatch
                 }
 
                 if (isBlackOut)
-                    __instance.AntiBlackRpcVotingComplete(states, exiledPlayer, true, false, 0);
+                    __instance.AntiBlackRpcVotingComplete(states, exiledPlayer, tie, wasOverruled, overruleNonce);
                 else
-                    __instance.RpcVotingComplete(states, exiledPlayer, true, false, 0);
+                    __instance.RpcVotingComplete(states, exiledPlayer, tie, wasOverruled, overruleNonce);
             }
             else
             {
@@ -407,7 +421,7 @@ class CheckForEndVotingPatch
                     ConfirmEjections(exiledPlayer);
                 }
 
-                __instance.RpcVotingComplete(states, exiledPlayer, true, false, 0); // Normal processing
+                __instance.RpcVotingComplete(states, exiledPlayer, tie, wasOverruled, overruleNonce); // Normal processing
             }
 
             CheckForDeathOnExile(PlayerState.DeathReason.Vote, exileId);

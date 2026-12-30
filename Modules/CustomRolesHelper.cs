@@ -1381,6 +1381,7 @@ public static class CustomRolesHelper
             CustomRoles.Tracker => RoleTypes.Tracker,
             CustomRoles.Detective => RoleTypes.Detective,
             CustomRoles.Viper => RoleTypes.Viper,
+            CustomRoles.Judge => RoleTypes.Judge,
             _ => role.IsImpostor() ? RoleTypes.Impostor : RoleTypes.Crewmate,
         };
 
@@ -1399,6 +1400,7 @@ public static class CustomRolesHelper
             CustomRoles.Tracker => RoleTypes.Tracker,
             CustomRoles.Detective => RoleTypes.Detective,
             CustomRoles.Viper => RoleTypes.Viper,
+            CustomRoles.Judge => RoleTypes.Judge,
             _ => role.IsImpostor() ? RoleTypes.Impostor : RoleTypes.Crewmate,
         };
     }
@@ -1479,6 +1481,7 @@ public static class CustomRolesHelper
                 CustomRoles.Tracker => roleOpt.GetNumPerGame(RoleTypes.Tracker),
                 CustomRoles.Detective => roleOpt.GetNumPerGame(RoleTypes.Detective),
                 CustomRoles.Viper => roleOpt.GetNumPerGame(RoleTypes.Viper),
+                CustomRoles.Judge => roleOpt.GetNumPerGame(RoleTypes.Judge),
                 _ => 0
             };
         }
@@ -1505,6 +1508,7 @@ public static class CustomRolesHelper
                 CustomRoles.Tracker => roleOpt.GetChancePerGame(RoleTypes.Tracker),
                 CustomRoles.Detective => roleOpt.GetChancePerGame(RoleTypes.Detective),
                 CustomRoles.Viper => roleOpt.GetChancePerGame(RoleTypes.Viper),
+                CustomRoles.Judge => roleOpt.GetChancePerGame(RoleTypes.Judge),
                 _ => 0
             } / 100f;
         }

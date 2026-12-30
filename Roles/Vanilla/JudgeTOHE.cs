@@ -22,6 +22,6 @@ internal class JudgeTOHE : RoleBase
 
     public override void ApplyGameOptions(IGameOptions opt, byte playerId)
     {
-        AURoleOptions.ScientistCooldown = JudgeTaskRequirementPercentage.GetInt();
+        AURoleOptions.JudgeTaskRequirementPercentage = JudgeTaskRequirementPercentage.GetInt();
     }
 }

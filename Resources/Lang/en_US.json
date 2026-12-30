@@ -1577,6 +1577,7 @@
   "TrackerBase_TrackingDuration": "Tracking Duration",
   "TrackerBase_TrackingDelay": "Tracking Delay",
   "DetectiveBase_DetectiveSuspectLimit": "Suspects per Case",
+  "JudgeBase_JudgeTaskRequirementPercentage": "Task Requirement Percentage",
   "ViperBase_ViperDissolveTime": "Dissolve Time",
 
   "MareAddSpeedInLightsOut": "Additional Speed During Lights Out",

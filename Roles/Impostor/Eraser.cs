@@ -144,6 +144,7 @@ internal class Eraser : RoleBase
                 RoleTypes.Crewmate => CustomRoles.CrewmateTOHE,
                 RoleTypes.Scientist => CustomRoles.ScientistTOHE,
                 RoleTypes.Tracker => CustomRoles.TrackerTOHE,
+                RoleTypes.Judge => CustomRoles.JudgeTOHE,
                 RoleTypes.Noisemaker => CustomRoles.NoisemakerTOHE,
                 RoleTypes.Engineer => CustomRoles.EngineerTOHE,
                 RoleTypes.Impostor when role.IsCrewmate() => CustomRoles.CrewmateTOHE,

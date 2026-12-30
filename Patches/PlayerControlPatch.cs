@@ -2291,6 +2291,7 @@ class PlayerControlLocalSetRolePatch
                 RoleTypes.Tracker => CustomRoles.TrackerTOHE,
                 RoleTypes.Detective => CustomRoles.DetectiveTOHE,
                 RoleTypes.Viper => CustomRoles.ViperTOHE,
+                RoleTypes.Judge => CustomRoles.JudgeTOHE,
                 _ => CustomRoles.NotAssigned,
             };
             if (modRole != CustomRoles.NotAssigned)
