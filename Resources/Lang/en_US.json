@@ -2627,7 +2627,6 @@
   "Message.HideGameSettings": "The Host has hidden the game settings.",
   "Message.KickedByDenyName": "<b>{0}</b> was kicked because its name matched <b>{1}</b>",
   "Message.BannedByBanList": "<b>{0}</b> was banned because they were banned in the past.",
-  "Message.BannedByEACList": "<b>{0}</b> has been banned because they are in the EAC list of banned people.",
   "Message.DumpfileSaved": "The log file was successfully saved to the desktop, filename: {0}",
   "Message.DumpcmdUsed": "{0} used /dump command.",
   "Message.KickedByInvalidFriendCode": "<b>{0}</b> was kicked because their Friend Code is invalid.",
@@ -4054,8 +4053,6 @@
   "LastMessageReplay": "Last System Message Replay",
   "Contributor": "Contributor",
 
-  "dbConnect.InitFailure": "Error while connecting to TOHE API, please check your network connection and retry login!",
-  "dbConnect.InitFailurePublic": "Error while connecting to TOHE API, this could be caused by your internet connection. And so Sponsor+ perks are not available, you may continue to play as usual without these.",
 
   "Quizmaster": "Quizmaster",
   "QuizmasterInfo": "Quiz people to kill them in meetings",

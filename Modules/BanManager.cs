@@ -17,7 +17,6 @@ public static class BanManager
     private static readonly string WhiteListListPath = OperatingSystem.IsAndroid() ? Path.Combine(UnityEngine.Application.persistentDataPath, "TOHE-DATA", "WhiteList.txt") : "./TOHE-DATA/WhiteList.txt";
     //private static List<string> EACList = []; // Don't make it read-only
     public static List<string> TempBanWhiteList = []; //To prevent writing to ban list
-    public static List<Dictionary<string, System.Text.Json.JsonElement>> EACDict = [];
     public static void Init()
     {
         try
@@ -103,9 +102,7 @@ public static class BanManager
         {
             if (player?.GetHashedPuid() != "" && player?.GetHashedPuid() != null && player?.GetHashedPuid() != "e3b0cb855")
             {
-                var additionalInfo = "";
-                if (CheckEACList(player?.FriendCode, player?.GetHashedPuid())) additionalInfo = " //added by EAC";
-                File.AppendAllText(BanListPath, $"{player?.FriendCode},{player?.GetHashedPuid()},{player.PlayerName.RemoveHtmlTags()}{additionalInfo}\n");
+                File.AppendAllText(BanListPath, $"{player?.FriendCode},{player?.GetHashedPuid()},{player.PlayerName.RemoveHtmlTags()}\n");
                 Logger.SendInGame(string.Format(GetString("Message.AddedPlayerToBanList"), player.PlayerName));
             }
             else Logger.Info($"Failed to add player {player?.PlayerName.RemoveHtmlTags()}/{player?.FriendCode}/{player?.GetHashedPuid()} to ban list!", "AddBanPlayer");
@@ -160,14 +157,6 @@ public static class BanManager
             Logger.Info($"{player.PlayerName} found in BanList, so player is banned", "BAN");
             return;
         }
-        // Check EAC list from API
-        if (CheckEACList(friendcode, player?.GetHashedPuid()))
-        {
-            AmongUsClient.Instance.KickPlayer(player.Id, true);
-            Logger.SendInGame(string.Format(GetString("Message.BannedByEACList"), player.PlayerName));
-            Logger.Info($"{player.PlayerName} found in EAC block list, so player is banned", "BAN");
-            return;
-        }
         if (TempBanWhiteList.Contains(player?.GetHashedPuid()))
         {
             AmongUsClient.Instance.KickPlayer(player.Id, true);
@@ -215,29 +204,6 @@ public static class BanManager
             Logger.Exception(ex, "CheckBanList");
         }
         return false;
-    }
-    public static bool CheckEACList(string code, string hashedPuid)
-    {
-        var splitCode = code.Split("#")[0].ToLower().Trim();
-        if (string.IsNullOrEmpty(splitCode) && string.IsNullOrEmpty(hashedPuid)) return false;
-
-        foreach (var user in EACDict)
-        {
-            var splitUser = user["friendcode"].ToString().Split('#')[0].ToLower().Trim();
-
-            if ((!string.IsNullOrEmpty(splitCode) && (splitCode == splitUser))
-                || !hashedPuid.IsNullOrWhiteSpace() && (user["hashPUID"].ToString().ToLower().Trim() == hashedPuid.ToLower().Trim()))
-            {
-                Logger.Warn($"friendcode : {code}, hashedPUID : {hashedPuid} banned by EAC reason : {user["friendcode"]} {user["reason"]}", "CheckEACList");
-                return true;
-            }
-        }
-
-        return false;
-        //bool OnlyCheckPuid = false;
-        //if (code == "" && hashedPuid == "") OnlyCheckPuid = true;
-        //else if (code == "") return false;
-        //return (EACList.Any(x => x.Contains(code) && !OnlyCheckPuid) || EACList.Any(x => x.Contains(hashedPuid) && hashedPuid != ""));
     }
     public static bool CheckAllowList(string friendcode)
     {
